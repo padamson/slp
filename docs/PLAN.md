@@ -158,6 +158,26 @@ truth for the backlog. This plan does not repeat it; §6 below only sequences
 *which* stories ship together. The dogfood sub-projects keep their own
 `PLAN.md` + `docs/stories/` in their repos.
 
+### Test and accessibility follow-ups
+
+These are not user stories, so they live here rather than in the story catalog.
+
+- **Presence checks as selector queries.** 141 `html.contains(r#"data-testid=…"#)`
+  checks across 20 slp-ui test files still match substrings of the rendered
+  HTML. Move them to `leptotes::dom` queries (`dom.find(sel)`, or
+  `dom.count(sel) == 1`), and have each file's render helper return a
+  `leptotes::Dom`, so the `Dom::parse(&html)` lines go with them. The count
+  assertions already moved (`ff9fcde`, `28e2759`).
+- **`aria-pressed` on toggle buttons.** The inspector's status buttons, the
+  preview's mode buttons, and the palette tiles show their state only through
+  the `active` and `armed` classes. Add `aria-pressed`, so a screen reader
+  announces the state, and key the tests on `[aria-pressed=true]` instead of a
+  class name. This changes components, so it needs the e2e run and a look at
+  the gallery.
+- **One render helper for `ObjectInspector`'s tests.** `object_inspector.tests.rs`
+  repeats the full `<ObjectInspector … />` setup, every callback included,
+  nine times.
+
 ## 6. Delivery order (milestones)
 
 This only **orders the stories** — which ship together, in what sequence. Each
