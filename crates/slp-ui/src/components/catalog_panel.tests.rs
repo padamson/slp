@@ -68,7 +68,8 @@ fn lists_every_catalog_item_with_its_price() {
     assert!(html.contains(r#"data-testid="catalog-row-chair""#));
     assert!(html.contains(r#"data-testid="catalog-row-table""#));
     // Nothing selected → no editor.
-    assert_eq!(html.matches(r#"data-testid="catalog-editor""#).count(), 0);
+    let dom = leptotes::Dom::parse(&html);
+    assert_eq!(dom.count("[data-testid=catalog-editor]"), 0, "{dom}");
 }
 
 #[test]
@@ -120,16 +121,14 @@ fn a_bulk_material_offers_an_aggregate_toggle() {
         "a bulk material offers the aggregate toggle"
     );
 
-    let chair_html = panel(
+    let dom = leptotes::Dom::parse(&panel(
         vec![item("chair", "Chair", 199.0)],
         Some("chair".to_string()),
-    );
+    ));
     assert_eq!(
-        chair_html
-            .matches(r#"data-testid="catalog-aggregate""#)
-            .count(),
+        dom.count("[data-testid=catalog-aggregate]"),
         0,
-        "a per-item object has no aggregate toggle"
+        "a per-item object has no aggregate toggle\n{dom}"
     );
 }
 
@@ -149,12 +148,11 @@ fn the_editor_shows_an_image_field_and_previews_a_set_image() {
         "a file-upload input"
     );
     // (Tile W/D are material-only — covered by the material-aware test.)
+    let dom = leptotes::Dom::parse(&plain);
     assert_eq!(
-        plain
-            .matches(r#"data-testid="catalog-image-preview""#)
-            .count(),
+        dom.count("[data-testid=catalog-image-preview]"),
         0,
-        "no preview without an image"
+        "no preview without an image\n{dom}"
     );
 
     // With an image → a preview <img> shows it.
@@ -224,10 +222,11 @@ fn the_ingestion_section_gates_on_the_api_key() {
         !off.contains("Screenshot ingestion enabled"),
         "not enabled without a key"
     );
+    let off_dom = leptotes::Dom::parse(&off);
     assert_eq!(
-        off.matches(r#"data-testid="ingest-paste""#).count(),
+        off_dom.count("[data-testid=ingest-paste]"),
         0,
-        "no paste zone without a key"
+        "no paste zone without a key\n{off_dom}"
     );
 
     // With a key → the gate flips to enabled and the paste zone appears.
@@ -245,10 +244,11 @@ fn the_ingestion_section_gates_on_the_api_key() {
         "a paste zone appears once keyed"
     );
     // Nothing pasted yet → no preview.
+    let on_dom = leptotes::Dom::parse(&on);
     assert_eq!(
-        on.matches(r#"data-testid="ingest-screenshot""#).count(),
+        on_dom.count("[data-testid=ingest-screenshot]"),
         0,
-        "no screenshot preview before a paste"
+        "no screenshot preview before a paste\n{on_dom}"
     );
 }
 
@@ -294,10 +294,11 @@ fn multiple_pasted_screenshots_list_as_thumbnails_with_per_image_remove() {
             />
         }
     });
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="ingest-screenshot""#).count(),
+        dom.count("[data-testid=ingest-screenshot]"),
         2,
-        "two thumbnails for two pasted screenshots"
+        "two thumbnails for two pasted screenshots\n{dom}"
     );
     assert!(
         html.contains(r#"data-testid="ingest-remove-0""#)
@@ -355,11 +356,11 @@ fn a_pasted_screenshot_offers_model_and_extract() {
         "an editable model field"
     );
     // No screenshot → no extract affordance.
-    let empty = panel_extract("", None, None);
+    let dom = leptotes::Dom::parse(&panel_extract("", None, None));
     assert_eq!(
-        empty.matches(r#"data-testid="ingest-extract""#).count(),
+        dom.count("[data-testid=ingest-extract]"),
         0,
-        "no extraction without a pasted screenshot"
+        "no extraction without a pasted screenshot\n{dom}"
     );
 }
 
@@ -435,22 +436,22 @@ fn the_editor_is_material_aware_footprint_vs_tile() {
         object.contains(r#"data-testid="catalog-width""#),
         "an object shows its footprint"
     );
+    let object_dom = leptotes::Dom::parse(&object);
     assert_eq!(
-        object
-            .matches(r#"data-testid="catalog-tile-width""#)
-            .count(),
+        object_dom.count("[data-testid=catalog-tile-width]"),
         0,
-        "an object has no tile fields"
+        "an object has no tile fields\n{object_dom}"
     );
 
     // A per-ft² material hides the footprint and shows Tile W/D instead.
     let mut paver = item("paver", "Pavers", 8.0);
     paver.price_unit = PriceUnit::per_square_foot;
     let material = panel(vec![paver], Some("paver".to_string()));
+    let material_dom = leptotes::Dom::parse(&material);
     assert_eq!(
-        material.matches(r#"data-testid="catalog-width""#).count(),
+        material_dom.count("[data-testid=catalog-width]"),
         0,
-        "a material hides the object footprint"
+        "a material hides the object footprint\n{material_dom}"
     );
     assert!(
         material.contains(r#"data-testid="catalog-tile-width""#),

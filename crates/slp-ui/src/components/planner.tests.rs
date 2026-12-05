@@ -12,11 +12,12 @@ fn renders_header_controls_tools_and_yard() {
         html.contains("Simple Landscape Planner"),
         "the header renders"
     );
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches("<input").count(),
+        dom.count("input"),
         8,
         "two yard-size inputs + deck elevation + area depth + area elevation \
-         + two snap toggles + the hidden plan-file picker"
+         + two snap toggles + the hidden plan-file picker\n{dom}"
     );
     assert!(
         html.contains(r#"data-testid="save-plan""#)

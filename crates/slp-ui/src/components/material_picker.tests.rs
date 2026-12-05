@@ -55,10 +55,11 @@ fn a_multi_material_category_gets_a_type_dropdown() {
         ],
         None,
     );
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="area-mat-cat-slab""#).count(),
+        dom.count("[data-testid=area-mat-cat-slab]"),
         1,
-        "one button for the whole category"
+        "one button for the whole category\n{dom}"
     );
     assert!(
         html.contains(r#"data-testid="area-mat-select-slab""#),
@@ -70,12 +71,11 @@ fn a_multi_material_category_gets_a_type_dropdown() {
 
 #[test]
 fn a_single_material_category_has_no_dropdown() {
-    let html = render(vec![mat("paver", "Pavers", "paver")], None);
+    let dom = leptotes::Dom::parse(&render(vec![mat("paver", "Pavers", "paver")], None));
     assert_eq!(
-        html.matches(r#"data-testid="area-mat-select-paver""#)
-            .count(),
+        dom.count("[data-testid=area-mat-select-paver]"),
         0,
-        "a lone material needs no type dropdown"
+        "a lone material needs no type dropdown\n{dom}"
     );
 }
 

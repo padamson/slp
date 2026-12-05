@@ -85,11 +85,8 @@ fn has_an_add_layer_button_and_a_remove_per_row() {
 #[test]
 fn an_empty_course_list_shows_just_the_add_button() {
     let html = editor(vec![]);
-    assert_eq!(
-        html.matches(r#"data-testid="course-row"#).count(),
-        0,
-        "no rows"
-    );
+    let dom = leptotes::Dom::parse(&html);
+    assert_eq!(dom.count("[data-testid^=course-row]"), 0, "no rows\n{dom}");
     assert!(
         html.contains(r#"data-testid="course-add""#),
         "still offers add"

@@ -45,11 +45,8 @@ fn renders_line_items_and_grand_total() {
         html.contains("Lounge chair") && html.contains("Outdoor sofa"),
         "item names"
     );
-    assert_eq!(
-        html.matches(r#"class="estimate-row""#).count(),
-        2,
-        "a row per line item"
-    );
+    let dom = leptotes::Dom::parse(&html);
+    assert_eq!(dom.count(".estimate-row"), 2, "a row per line item\n{dom}");
     assert!(html.contains("$398.00"), "2 × $199 line total");
     assert!(html.contains("$1297.00"), "the grand total");
 }
@@ -122,9 +119,10 @@ fn a_material_line_shows_its_laying_pattern_note() {
         html.contains("(Herringbone, Linear)"),
         "both patterns, comma-joined: {html}"
     );
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="estimate-pattern""#).count(),
+        dom.count("[data-testid=estimate-pattern]"),
         1,
-        "only the patterned line carries a note"
+        "only the patterned line carries a note\n{dom}"
     );
 }

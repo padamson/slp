@@ -68,11 +68,11 @@ fn a_per_area_material_hides_the_depth_field() {
     });
     assert!(html.contains("Pavers"));
     assert!(html.contains("$640.00"));
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="area-inspector-depth""#)
-            .count(),
+        dom.count("[data-testid=area-inspector-depth]"),
         0,
-        "no depth field for a per-ft² material"
+        "no depth field for a per-ft² material\n{dom}"
     );
     assert!(html.contains(r#"data-testid="area-inspector-elevation""#));
 }
@@ -127,10 +127,11 @@ fn a_deck_level_shows_status_and_elevation_but_no_material_or_cost() {
         html.contains(r#"data-testid="area-inspector-elevation""#),
         "deck elevation"
     );
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="area-inspector-cost""#).count(),
+        dom.count("[data-testid=area-inspector-cost]"),
         0,
-        "a structure has no cost row"
+        "a structure has no cost row\n{dom}"
     );
     assert!(
         !html.contains("Material"),
@@ -161,11 +162,11 @@ fn a_house_shows_status_but_hides_elevation() {
     assert!(html.contains("House"));
     assert!(html.contains("1200 ft²"));
     assert!(html.contains(r#"data-testid="area-status""#));
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="area-inspector-elevation""#)
-            .count(),
+        dom.count("[data-testid=area-inspector-elevation]"),
         0,
-        "the house hides the elevation field"
+        "the house hides the elevation field\n{dom}"
     );
 }
 
@@ -209,7 +210,7 @@ fn a_paver_area_with_courses_shows_the_composition_editor() {
 #[test]
 fn an_area_without_courses_hides_the_composition_editor() {
     // A mulch bed (no courses) has no composition editor.
-    let html = leptotes::render(move || {
+    let dom = leptotes::dom(move || {
         view! {
             <AreaInspector
                 title="Mulch".to_string()
@@ -224,7 +225,7 @@ fn an_area_without_courses_hides_the_composition_editor() {
             />
         }
     });
-    assert_eq!(html.matches(r#"data-testid="course-editor""#).count(), 0);
+    assert_eq!(dom.count("[data-testid=course-editor]"), 0, "{dom}");
 }
 
 #[test]
@@ -292,7 +293,7 @@ fn a_material_with_laying_patterns_offers_the_pattern_select() {
     assert!(html.contains("data:image/png;base64,DIAG"));
 
     // No patterns on the material → no Pattern row.
-    let plain = leptotes::render(move || {
+    let dom = leptotes::dom(move || {
         view! {
             <AreaInspector
                 title="Pavers".to_string()
@@ -307,5 +308,5 @@ fn a_material_with_laying_patterns_offers_the_pattern_select() {
             />
         }
     });
-    assert_eq!(plain.matches(r#"data-testid="area-pattern""#).count(), 0);
+    assert_eq!(dom.count("[data-testid=area-pattern]"), 0, "{dom}");
 }
