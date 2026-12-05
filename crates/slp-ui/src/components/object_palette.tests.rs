@@ -33,13 +33,11 @@ fn renders_a_tile_per_item_grouped_by_category() {
     assert!(html.contains(r#"data-testid="palette-lounge-chair""#));
     assert!(html.contains(r#"data-testid="palette-dining-table""#));
     assert!(html.contains(r#"data-testid="palette-fire-pit""#));
-    // Grouped, with humanized category labels.
-    assert!(html.contains("Furniture"), "furniture group label");
-    assert!(html.contains("Fire pit"), "humanized fire-pit group label");
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"class="palette-group""#).count(),
-        2,
-        "two category groups"
+        dom.texts(".palette-group-label"),
+        ["Furniture", "Fire pit"],
+        "two category groups with humanized labels\n{dom}"
     );
     // Names + prices show on the tiles.
     assert!(html.contains("Lounge chair"));
@@ -63,33 +61,25 @@ fn area_materials_are_not_placeable_tiles() {
         mulch,
         paver,
     ];
-    let html = leptotes::render(move || {
+    let dom = leptotes::dom(move || {
         view! { <ObjectPalette catalog=catalog armed=Signal::derive(|| None::<String>) on_pick=Callback::new(|_| {}) /> }
     });
-    assert!(
-        html.contains(r#"data-testid="palette-lounge-chair""#),
-        "the chair is a tile"
+
+    assert_eq!(
+        dom.attrs(".palette-tile", "data-testid"),
+        [Some("palette-lounge-chair")],
+        "the chair is the only tile, no mulch or paver\n{dom}"
     );
     assert_eq!(
-        html.matches(r#"data-testid="palette-mulch""#).count(),
-        0,
-        "no mulch tile"
-    );
-    assert_eq!(
-        html.matches(r#"data-testid="palette-paver""#).count(),
-        0,
-        "no paver tile"
-    );
-    assert_eq!(
-        html.matches(r#"class="palette-group""#).count(),
+        dom.count(".palette-group"),
         1,
-        "only the furniture group"
+        "only the furniture group\n{dom}"
     );
 }
 
 #[test]
 fn the_armed_item_is_flagged() {
-    let html = leptotes::render(move || {
+    let dom = leptotes::dom(move || {
         view! {
             <ObjectPalette
                 catalog=catalog()
@@ -98,15 +88,21 @@ fn the_armed_item_is_flagged() {
             />
         }
     });
-    assert_eq!(html.matches("armed").count(), 1, "exactly one armed tile");
+
+    assert_eq!(
+        dom.attrs(".armed", "data-testid"),
+        [Some("palette-fire-pit")],
+        "the fire pit is the one armed tile\n{dom}"
+    );
 }
 
 #[test]
 fn nothing_is_flagged_when_nothing_is_armed() {
-    let html = leptotes::render(move || {
+    let dom = leptotes::dom(move || {
         view! { <ObjectPalette catalog=catalog() armed=Signal::derive(|| None::<String>) on_pick=Callback::new(|_| {}) /> }
     });
-    assert_eq!(html.matches("armed").count(), 0, "no armed tile");
+
+    assert_eq!(dom.count(".armed"), 0, "no armed tile\n{dom}");
 }
 
 #[test]
@@ -156,15 +152,19 @@ fn a_tile_with_no_unit_price_shows_an_empty_price() {
 }
 
 #[test]
-fn a_round_item_gets_a_circle_icon() {
-    let html = leptotes::render(move || {
+fn each_tile_icon_matches_its_items_shape() {
+    let dom = leptotes::dom(move || {
         view! { <ObjectPalette catalog=catalog() armed=Signal::derive(|| None::<String>) on_pick=Callback::new(|_| {}) /> }
     });
-    // Two rectangular furniture icons + one round fire-pit icon.
+
     assert_eq!(
-        html.matches("<circle").count(),
-        1,
-        "the fire pit's round icon"
+        dom.attrs(".palette-tile:has(circle)", "data-testid"),
+        [Some("palette-fire-pit")],
+        "the fire pit's icon is round\n{dom}"
     );
-    assert_eq!(html.matches("<rect").count(), 2, "the two furniture icons");
+    assert_eq!(
+        dom.attrs(".palette-tile:has(rect)", "data-testid"),
+        [Some("palette-lounge-chair"), Some("palette-dining-table")],
+        "the furniture's icons are rectangular\n{dom}"
+    );
 }

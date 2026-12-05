@@ -66,20 +66,19 @@ fn idle_shows_the_button_and_modes_but_no_modal() {
 
 #[test]
 fn the_selected_mode_is_marked_active() {
-    let overhead = render(PreviewState::Idle, PreviewMode::Overhead);
-    assert_eq!(
-        overhead.matches("active").count(),
-        1,
-        "exactly one mode reads as selected"
-    );
-    // Switching the selection moves the marker to the other button.
-    let eye = render(PreviewState::Idle, PreviewMode::EyeLevel);
-    assert_eq!(eye.matches("active").count(), 1);
-    assert_ne!(
-        overhead.find("active"),
-        eye.find("active"),
-        "the active marker sits on a different button"
-    );
+    for (mode, testid) in [
+        (PreviewMode::Overhead, "preview-mode-overhead"),
+        (PreviewMode::EyeLevel, "preview-mode-eye-level"),
+        (PreviewMode::FromPhoto, "preview-mode-from-photo"),
+    ] {
+        let dom = leptotes::Dom::parse(&render(PreviewState::Idle, mode));
+
+        assert_eq!(
+            dom.attrs(".active", "data-testid"),
+            [Some(testid)],
+            "{mode:?} is the one mode marked active\n{dom}"
+        );
+    }
 }
 
 #[test]
@@ -246,10 +245,11 @@ fn the_gallery_holds_this_sessions_renders() {
         html.contains(r#"data-testid="preview-gallery""#),
         "the strip"
     );
+    let dom = leptotes::Dom::parse(&html);
     assert_eq!(
-        html.matches(r#"data-testid="preview-thumb""#).count(),
+        dom.count("[data-testid=preview-thumb]"),
         2,
-        "one thumbnail per render"
+        "one thumbnail per render\n{dom}"
     );
 }
 

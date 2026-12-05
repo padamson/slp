@@ -65,12 +65,40 @@ fn shows_metadata_status_and_reset() {
         html.contains(r#"data-corner="nw""#),
         "floats in the chosen corner"
     );
-    // The object's status (existing) is the one marked active.
-    assert_eq!(
-        html.matches("active").count(),
-        1,
-        "one active status button"
-    );
+}
+
+#[test]
+fn the_objects_status_is_the_one_marked_active() {
+    for (status, testid) in [
+        (ItemStatus::planned, "status-planned"),
+        (ItemStatus::existing, "status-existing"),
+    ] {
+        let mut obj = Object::new("chair".to_string(), 0.0, 0.0);
+        obj.status = status.clone();
+        let dom = leptotes::dom(move || {
+            view! {
+                <ObjectInspector
+                    object=obj
+                    item=Some(chair())
+                    corner=Corner::Nw
+                    on_status=Callback::new(|_| {})
+                    on_virtual=Callback::new(|_| {})
+                    on_reset_rotation=Callback::new(|()| {})
+                    on_canopy_diameter=Callback::new(|_| {})
+                    on_trunk_diameter=Callback::new(|_| {})
+                    on_slab_thickness=Callback::new(|_| {})
+                    on_slab_overhang=Callback::new(|_| {})
+                    on_delete=Callback::new(|()| {})
+                />
+            }
+        });
+
+        assert_eq!(
+            dom.attrs(".active", "data-testid"),
+            [Some(testid)],
+            "{status:?} is the one status marked active\n{dom}"
+        );
+    }
 }
 
 #[test]

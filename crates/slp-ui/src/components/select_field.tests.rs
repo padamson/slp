@@ -40,7 +40,7 @@ fn renders_a_labeled_dropdown_with_every_option() {
 
 #[test]
 fn marks_the_current_value_selected() {
-    let html = leptotes::render(|| {
+    let dom = leptotes::dom(|| {
         view! {
             <SelectField
                 label="Price unit"
@@ -51,10 +51,10 @@ fn marks_the_current_value_selected() {
             />
         }
     });
-    // Exactly one option is marked selected — the current value.
-    assert_eq!(html.matches("selected").count(), 1, "one selected option");
-    assert!(
-        html.contains(r#"value="per_cubic_yard" selected"#),
-        "the current value is the selected option"
+
+    assert_eq!(
+        dom.attrs("option[selected]", "value"),
+        [Some("per_cubic_yard")],
+        "the current value is the one selected option\n{dom}"
     );
 }
