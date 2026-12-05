@@ -28,6 +28,7 @@ fn a_zero_length_span_falls_back_to_a_fixed_normal_not_nan() {
     let coords: Vec<&str> = ["x1", "y1", "x2", "y2"]
         .iter()
         .flat_map(|name| dom.attrs("line", name))
+        .flatten()
         .collect();
 
     assert!(

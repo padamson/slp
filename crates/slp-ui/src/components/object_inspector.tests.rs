@@ -67,7 +67,7 @@ fn shows_metadata_status_and_reset() {
     );
     // The object's status (existing) is the one marked active.
     assert_eq!(
-        leptotes::count(&html, "active"),
+        html.matches("active").count(),
         1,
         "one active status button"
     );

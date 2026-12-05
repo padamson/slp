@@ -37,7 +37,7 @@ fn renders_a_tile_per_item_grouped_by_category() {
     assert!(html.contains("Furniture"), "furniture group label");
     assert!(html.contains("Fire pit"), "humanized fire-pit group label");
     assert_eq!(
-        leptotes::count(&html, r#"class="palette-group""#),
+        html.matches(r#"class="palette-group""#).count(),
         2,
         "two category groups"
     );
@@ -71,17 +71,17 @@ fn area_materials_are_not_placeable_tiles() {
         "the chair is a tile"
     );
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="palette-mulch""#),
+        html.matches(r#"data-testid="palette-mulch""#).count(),
         0,
         "no mulch tile"
     );
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="palette-paver""#),
+        html.matches(r#"data-testid="palette-paver""#).count(),
         0,
         "no paver tile"
     );
     assert_eq!(
-        leptotes::count(&html, r#"class="palette-group""#),
+        html.matches(r#"class="palette-group""#).count(),
         1,
         "only the furniture group"
     );
@@ -98,7 +98,7 @@ fn the_armed_item_is_flagged() {
             />
         }
     });
-    assert_eq!(leptotes::count(&html, "armed"), 1, "exactly one armed tile");
+    assert_eq!(html.matches("armed").count(), 1, "exactly one armed tile");
 }
 
 #[test]
@@ -106,7 +106,7 @@ fn nothing_is_flagged_when_nothing_is_armed() {
     let html = leptotes::render(move || {
         view! { <ObjectPalette catalog=catalog() armed=Signal::derive(|| None::<String>) on_pick=Callback::new(|_| {}) /> }
     });
-    assert_eq!(leptotes::count(&html, "armed"), 0, "no armed tile");
+    assert_eq!(html.matches("armed").count(), 0, "no armed tile");
 }
 
 #[test]
@@ -162,13 +162,9 @@ fn a_round_item_gets_a_circle_icon() {
     });
     // Two rectangular furniture icons + one round fire-pit icon.
     assert_eq!(
-        leptotes::count(&html, "<circle"),
+        html.matches("<circle").count(),
         1,
         "the fire pit's round icon"
     );
-    assert_eq!(
-        leptotes::count(&html, "<rect"),
-        2,
-        "the two furniture icons"
-    );
+    assert_eq!(html.matches("<rect").count(), 2, "the two furniture icons");
 }

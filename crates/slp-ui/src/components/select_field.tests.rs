@@ -52,7 +52,7 @@ fn marks_the_current_value_selected() {
         }
     });
     // Exactly one option is marked selected — the current value.
-    assert_eq!(leptotes::count(&html, "selected"), 1, "one selected option");
+    assert_eq!(html.matches("selected").count(), 1, "one selected option");
     assert!(
         html.contains(r#"value="per_cubic_yard" selected"#),
         "the current value is the selected option"

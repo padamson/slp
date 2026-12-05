@@ -12,7 +12,7 @@ fn renders_width_and_depth_number_inputs() {
         view! { <YardControls width=width set_width=set_width depth=depth set_depth=set_depth /> }
     });
     assert_eq!(
-        leptotes::count(&html, "<input"),
+        html.matches("<input").count(),
         2,
         "a width and a depth input"
     );

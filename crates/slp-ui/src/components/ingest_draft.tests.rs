@@ -106,7 +106,9 @@ fn a_color_with_a_cropped_swatch_shows_a_thumbnail() {
     assert!(html.contains("data:image/png;base64,SWATCH"));
     // A color without a swatch has no thumbnail.
     assert_eq!(
-        leptotes::count(&render(sample()), r#"data-testid="ingest-color-swatch-0""#),
+        render(sample())
+            .matches(r#"data-testid="ingest-color-swatch-0""#)
+            .count(),
         0,
         "no thumbnail before cropping"
     );
@@ -173,7 +175,8 @@ fn laying_patterns_list_as_ticked_checkboxes_with_diagram_thumbnails() {
     );
     assert!(html.contains("data:image/png;base64,DIAG"));
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="ingest-pattern-diagram-1""#),
+        html.matches(r#"data-testid="ingest-pattern-diagram-1""#)
+            .count(),
         0,
         "no thumbnail without a diagram"
     );
@@ -187,10 +190,7 @@ fn laying_patterns_list_as_ticked_checkboxes_with_diagram_thumbnails() {
 fn a_draft_without_patterns_shows_no_patterns_group() {
     let html = render(sample());
     assert!(!html.contains("Laying patterns"));
-    assert_eq!(
-        leptotes::count(&html, r#"data-testid="ingest-pattern-0""#),
-        0
-    );
+    assert_eq!(html.matches(r#"data-testid="ingest-pattern-0""#).count(), 0);
 }
 
 #[test]

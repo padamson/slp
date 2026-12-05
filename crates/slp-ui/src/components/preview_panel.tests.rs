@@ -68,13 +68,13 @@ fn idle_shows_the_button_and_modes_but_no_modal() {
 fn the_selected_mode_is_marked_active() {
     let overhead = render(PreviewState::Idle, PreviewMode::Overhead);
     assert_eq!(
-        leptotes::count(&overhead, "active"),
+        overhead.matches("active").count(),
         1,
         "exactly one mode reads as selected"
     );
     // Switching the selection moves the marker to the other button.
     let eye = render(PreviewState::Idle, PreviewMode::EyeLevel);
-    assert_eq!(leptotes::count(&eye, "active"), 1);
+    assert_eq!(eye.matches("active").count(), 1);
     assert_ne!(
         overhead.find("active"),
         eye.find("active"),
@@ -247,7 +247,7 @@ fn the_gallery_holds_this_sessions_renders() {
         "the strip"
     );
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="preview-thumb""#),
+        html.matches(r#"data-testid="preview-thumb""#).count(),
         2,
         "one thumbnail per render"
     );

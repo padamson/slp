@@ -24,7 +24,8 @@ fn renders_one_item_per_visual_convention() {
         "legend-item-selected",
         "legend-item-overflow",
         "legend-item-clearance",
-    ];
+    ]
+    .map(Some);
     expected.sort_unstable();
 
     assert_eq!(testids, expected, "{dom}");

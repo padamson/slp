@@ -46,7 +46,7 @@ fn renders_line_items_and_grand_total() {
         "item names"
     );
     assert_eq!(
-        leptotes::count(&html, r#"class="estimate-row""#),
+        html.matches(r#"class="estimate-row""#).count(),
         2,
         "a row per line item"
     );
@@ -123,7 +123,7 @@ fn a_material_line_shows_its_laying_pattern_note() {
         "both patterns, comma-joined: {html}"
     );
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="estimate-pattern""#),
+        html.matches(r#"data-testid="estimate-pattern""#).count(),
         1,
         "only the patterned line carries a note"
     );

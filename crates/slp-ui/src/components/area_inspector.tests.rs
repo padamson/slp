@@ -69,7 +69,8 @@ fn a_per_area_material_hides_the_depth_field() {
     assert!(html.contains("Pavers"));
     assert!(html.contains("$640.00"));
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="area-inspector-depth""#),
+        html.matches(r#"data-testid="area-inspector-depth""#)
+            .count(),
         0,
         "no depth field for a per-ft² material"
     );
@@ -127,7 +128,7 @@ fn a_deck_level_shows_status_and_elevation_but_no_material_or_cost() {
         "deck elevation"
     );
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="area-inspector-cost""#),
+        html.matches(r#"data-testid="area-inspector-cost""#).count(),
         0,
         "a structure has no cost row"
     );
@@ -161,7 +162,8 @@ fn a_house_shows_status_but_hides_elevation() {
     assert!(html.contains("1200 ft²"));
     assert!(html.contains(r#"data-testid="area-status""#));
     assert_eq!(
-        leptotes::count(&html, r#"data-testid="area-inspector-elevation""#),
+        html.matches(r#"data-testid="area-inspector-elevation""#)
+            .count(),
         0,
         "the house hides the elevation field"
     );
@@ -222,7 +224,7 @@ fn an_area_without_courses_hides_the_composition_editor() {
             />
         }
     });
-    assert_eq!(leptotes::count(&html, r#"data-testid="course-editor""#), 0);
+    assert_eq!(html.matches(r#"data-testid="course-editor""#).count(), 0);
 }
 
 #[test]
@@ -305,5 +307,5 @@ fn a_material_with_laying_patterns_offers_the_pattern_select() {
             />
         }
     });
-    assert_eq!(leptotes::count(&plain, r#"data-testid="area-pattern""#), 0);
+    assert_eq!(plain.matches(r#"data-testid="area-pattern""#).count(), 0);
 }

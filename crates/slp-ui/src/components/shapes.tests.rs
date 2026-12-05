@@ -265,7 +265,7 @@ fn areas_sharing_a_material_share_one_pattern() {
 
     assert_eq!(
         (dom.count("pattern"), dom.attrs(BODY, "fill")),
-        (1, vec!["url(#area-mat-paver)"; 2]),
+        (1, vec![Some("url(#area-mat-paver)"); 2]),
         "{dom}"
     );
 }
@@ -505,7 +505,7 @@ fn border_rings_render_clipped_ribbons() {
 
     assert_eq!(
         (dom.attrs(RIBBON, "clip-path"), dom.count("[stroke-width]"),),
-        (vec![format!("url(#{clip})").as_str(); 2], 1),
+        (vec![Some(format!("url(#{clip})").as_str()); 2], 1),
         "{dom}"
     );
 }

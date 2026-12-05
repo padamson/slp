@@ -13,7 +13,7 @@ fn renders_header_controls_tools_and_yard() {
         "the header renders"
     );
     assert_eq!(
-        leptotes::count(&html, "<input"),
+        html.matches("<input").count(),
         8,
         "two yard-size inputs + deck elevation + area depth + area elevation \
          + two snap toggles + the hidden plan-file picker"

@@ -108,7 +108,8 @@ fn paints_lower_elevations_first_so_higher_layers_on_top() {
     // the high level's is (90,110).
     let first_corners: Vec<&str> = dom
         .attrs("g.deck-level > polygon", "points")
-        .iter()
+        .into_iter()
+        .flatten()
         .filter_map(|p| p.split_whitespace().next())
         .collect();
 
