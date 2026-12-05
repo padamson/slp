@@ -1827,20 +1827,21 @@ dependencies = [
 [[package]]
 name = "theoria"
 version = "0.1.0"
-source = "git+https://github.com/padamson/theoria?branch=main#c332b3aeb2bb3f7b2c2c076b5c68ea1d8fc5724d"
+source = "git+https://github.com/padamson/theoria?branch=main#294a774aca854a93650e57d0254c23c14993c689"
 dependencies = [
  "form_urlencoded",
  "js-sys",
  "leptos",
  "pulldown-cmark",
  "theoria-macros",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 
 [[package]]
 name = "theoria-macros"
 version = "0.1.0"
-source = "git+https://github.com/padamson/theoria?branch=main#c332b3aeb2bb3f7b2c2c076b5c68ea1d8fc5724d"
+source = "git+https://github.com/padamson/theoria?branch=main#294a774aca854a93650e57d0254c23c14993c689"
 dependencies = [
  "proc-macro2",
  "quote",
