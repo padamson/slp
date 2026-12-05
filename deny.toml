@@ -17,6 +17,9 @@ feature-depth = 1
 # the advisory monitor, and the prek hook) checks every tracked Cargo.lock
 # against it, and fails on an entry that no lockfile reaches any more.
 unused-ignored-advisory = "deny"
+# cargo-deny 0.22 scopes `unmaintained` to workspace crates by default, which
+# hides the transitive crate below and leaves its ignore matching nothing.
+unmaintained = "all"
 ignore = [
     # Unmaintained, pulled transitively by Leptos. Not a vulnerability; no
     # safe upgrade; the fix is upstream in Leptos. Revisit when Leptos drops it.
