@@ -15,7 +15,9 @@ publish = false
 [dependencies]
 leptos = { version = "0.8", features = ["csr"] }
 slp-ui = { path = "../slp-ui", features = ["csr"] }
-console_error_panic_hook = "0.1"
+# The panic hook (src/panic_hook.rs) logs to the console and reads the JS stack.
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["console"] }
 
 [lints.rust]
 unsafe_code = "forbid"

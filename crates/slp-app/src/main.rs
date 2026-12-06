@@ -1,7 +1,9 @@
 use leptos::mount::mount_to_body;
 use leptos::prelude::*;
 
+mod panic_hook;
+
 fn main() {
-    console_error_panic_hook::set_once();
+    panic_hook::install();
     mount_to_body(|| view! { <slp_ui::Planner /> });
 }
