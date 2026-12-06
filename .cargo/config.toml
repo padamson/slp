@@ -1,0 +1,3 @@
+[alias]
+# `cargo theoria serve` / `cargo theoria build`
+theoria = "run -p gallery --"

@@ -2,8 +2,8 @@
 # Native, fast-to-test library crates. slp-ui is a Leptos lib that doesn't
 # hard-enable a runtime; leptotes (a dev-dependency from git) renders it under
 # `ssr` for native component tests, so the member graph resolves Leptos with
-# the ssr backend.
-members = ["crates/slp-core", "crates/slp-ui"]
+# the ssr backend. tools/gallery is the theoria CLI, run as `cargo theoria`.
+members = ["crates/slp-core", "crates/slp-ui", "tools/gallery"]
 # slp-app is the wasm32 Leptos CSR app (built by Trunk, selects the csr runtime);
 # slp-e2e is its native playwright-rust dogfood test. Both are excluded so
 # workspace-wide cargo commands stay native/fast and no member enables csr
@@ -23,6 +23,11 @@ authors = ["Paul Adamson"]
 [workspace.dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+# The gallery library (slp-ui's stories) and its CLI (tools/gallery), written
+# alike so Cargo.lock holds both at one theoria commit and `cargo update -p
+# theoria` moves them together. tools/gallery/tests/lockfile.rs checks it.
+theoria = { git = "https://github.com/padamson/theoria", branch = "main" }
+theoria-cli = { git = "https://github.com/padamson/theoria", branch = "main" }
 
 # Project-wide lint policy (matches the t2t / rust-project-template convention).
 [workspace.lints.rust]

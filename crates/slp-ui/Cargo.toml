@@ -21,7 +21,7 @@ serde_json = { workspace = true }
 schemars = "1.2"
 # Only pulled in for the colocated `*.stories.rs` files (the `stories` feature),
 # never in the production app build.
-theoria = { git = "https://github.com/padamson/theoria", branch = "main", optional = true }
+theoria = { workspace = true, optional = true }
 # localStorage autosave of the Plan + translating canvas clicks (DomRect) to
 # feet; pulled in by csr, so ssr/leptotes builds don't see it.
 web-sys = { version = "0.3", optional = true, features = [

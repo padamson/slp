@@ -15,6 +15,7 @@ crates/slp-ui     # Leptos components, runtime-agnostic (member)
                   #   src/components/<name>.{rs, stories.rs, tests.rs}
 crates/slp-app    # Leptos CSR/WASM app (excluded; built by Trunk; selects csr)
 crates/slp-e2e    # playwright-rust dogfood tests (excluded; standalone)
+tools/gallery     # the theoria CLI, run as `cargo theoria` (member)
 schema/           # LinkML schema -> panschema-generated serde types (Milestone 1+)
 materials/        # manifest.toml (committed) + cache/ (GITIGNORED — never commit assets)
 docs/PLAN.md      # overview;  docs/stories/ = one detailed doc per story (sliced)
@@ -42,8 +43,8 @@ cargo test -p slp-ui        # slp-ui components (rendered via leptotes)
 ./scripts/dev.sh                        # or ./scripts/dev.sh 9000 to start higher
 
 # The gallery alone, or a one-off build of it (from the repo root: reads ./theoria.toml)
-theoria serve
-theoria build
+cargo theoria serve
+cargo theoria build
 
 # Manual local testing of the PLANNER (hot reload at http://localhost:8080)
 cd crates/slp-app && trunk serve
@@ -70,23 +71,22 @@ from git `main`: leptotes as a dev-dependency, theoria behind the `stories`
 feature. A change either one needs is made in its repo, and Dependabot's weekly
 `git-dependencies` group brings it here.
 
-The gallery app that `theoria serve` generates mounts through theoria's
+The gallery app that `cargo theoria serve` generates mounts through theoria's
 csr-only `Stories::mount`, so `slp-ui`'s `csr` feature forwards `theoria?/csr`
 and `all_stories` returns `theoria::Stories`. Miss either and the gallery build
 fails with ``no method named `mount` ``.
 
-When theoria's `main` changes what a stories crate provides, move three things
-together: the CLI (reinstall it, below), the root lockfile (`cargo update -p
-theoria -p theoria-macros`, which the workspace's own builds of `stories` use),
-and the gallery harness's lockfile, which the harness keeps in its own
-workspace under `target/theoria/` (`rm -rf target/theoria` makes the next
-`theoria serve` resolve afresh).
+`cargo theoria` (an alias in `.cargo/config.toml`) runs `tools/gallery`, a
+workspace member that builds the theoria CLI. The root `[workspace.dependencies]`
+writes `theoria` and `theoria-cli` alike, so `Cargo.lock` holds them at one
+commit and a `cargo update -p theoria` or a Dependabot bump moves both;
+`tools/gallery/tests/lockfile.rs` fails if they split. The theoria-usage skill
+covers the rest of the setup.
 
 ### One-time setup
 
 - `rustup target add wasm32-unknown-unknown`
 - `cargo install trunk`
-- Gallery CLI: `cargo install --locked --git https://github.com/padamson/theoria theoria-cli`
 - E2E browser: `cargo run --manifest-path crates/slp-e2e/Cargo.toml --example install-browsers`
   (installs the chromium revision the locked playwright-rs expects)
 - Pre-commit hooks: `cargo install prek && prek install`. The hooks call

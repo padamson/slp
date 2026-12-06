@@ -1,0 +1,17 @@
+[package]
+name = "gallery"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "The theoria CLI, run as `cargo theoria`"
+
+[dependencies]
+theoria-cli.workspace = true
+
+[dev-dependencies]
+toml = "1"
+
+[lints]
+workspace = true

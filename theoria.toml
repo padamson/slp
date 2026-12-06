@@ -1,4 +1,4 @@
-# theoria gallery config — `theoria serve` reads this to generate & serve a
+# theoria gallery config — `cargo theoria serve` reads this to generate & serve a
 # component explorer for the crate's stories (Storybook-style). The generated
 # harness lives under target/theoria/gallery (gitignored); nothing to commit.
 [gallery]
